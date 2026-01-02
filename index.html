@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C7 Organic Chemistry End of Unit Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .question-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid #3b82f6;
+        }
+        .feedback-box {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .correct { background-color: #d1fae5; color: #065f46; border: 1px solid #10b981; }
+        .partial { background-color: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+        .incorrect { background-color: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+        
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            resize: vertical;
+            transition: border-color 0.2s;
+            font-size: 1rem;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        #timer-sticky {
+            position: sticky;
+            top: 10px;
+            z-index: 50;
+        }
+        ul.requirement-list {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+            color: #4b5563;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header & Timer -->
+        <div id="timer-sticky" class="flex flex-wrap items-center justify-between bg-white p-4 rounded-xl shadow-lg border-b-4 border-blue-600 mb-8">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">C7 Organic Chemistry End of Unit Assessment</h1>
+                <p class="text-gray-500 text-sm">Organic Chemistry & Crude Oil</p>
+            </div>
+            <div class="text-right">
+                <div id="timer-display" class="text-3xl font-mono font-bold text-blue-600">30:00</div>
+                <p class="text-xs uppercase text-gray-400 font-bold">Time Remaining</p>
+            </div>
+        </div>
+
+        <div id="worksheet-content">
+            <!-- Question 1 -->
+            <div class="question-card" id="q1-container">
+                <div class="flex justify-between items-start mb-2">
+                    <h2 class="text-xl font-bold text-gray-800">Question 1 (6 marks) – Fractional Distillation of Crude Oil</h2>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">6 Marks</span>
+                </div>
+                <p class="text-gray-700">
+                    Crude oil is separated into useful fractions in an oil refinery using fractional distillation. Explain how fractional distillation is used to separate crude oil into fractions.
+                </p>
+                <p class="mt-2 text-gray-700 font-medium">Your answer should include:</p>
+                <ul class="requirement-list">
+                    <li>why crude oil can be separated by this method</li>
+                    <li>the role of boiling point</li>
+                    <li>how temperature changes up the fractionating column</li>
+                    <li>why different fractions are collected at different heights</li>
+                    <li>one use of a named fraction in everyday life</li>
+                </ul>
+                <textarea id="q1-input" placeholder="Type your answer here..."></textarea>
+                <div id="q1-feedback" class="feedback-box"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-card" id="q2-container">
+                <div class="flex justify-between items-start mb-2">
+                    <h2 class="text-xl font-bold text-gray-800">Question 2 (6 marks) – Cracking Hydrocarbons</h2>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">6 Marks</span>
+                </div>
+                <p class="text-gray-700">
+                    Large hydrocarbon molecules from crude oil are often broken down by cracking. Explain why cracking is used in the petrochemical industry and describe how cracking is carried out.
+                </p>
+                <p class="mt-2 text-gray-700 font-medium">Your answer should include:</p>
+                <ul class="requirement-list">
+                    <li>why long-chain hydrocarbons are cracked</li>
+                    <li>the conditions needed for cracking</li>
+                    <li>the types of products formed</li>
+                    <li>at least one use of the products in everyday life</li>
+                </ul>
+                <textarea id="q2-input" placeholder="Type your answer here..."></textarea>
+                <div id="q2-feedback" class="feedback-box"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-card" id="q3-container">
+                <div class="flex justify-between items-start mb-2">
+                    <h2 class="text-xl font-bold text-gray-800">Question 3 (6 marks) – Polymerisation and Plastics</h2>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">6 Marks</span>
+                </div>
+                <p class="text-gray-700">
+                    Plastics such as poly(ethene) are widely used in packaging. Explain how addition polymerisation occurs to form poly(ethene) from ethene.
+                </p>
+                <p class="mt-2 text-gray-700 font-medium">Your answer should include:</p>
+                <ul class="requirement-list">
+                    <li>the type of polymerisation</li>
+                    <li>the role of alkenes</li>
+                    <li>how small molecules join to form a polymer</li>
+                    <li>one advantage and one disadvantage of using polymers</li>
+                </ul>
+                <textarea id="q3-input" placeholder="Type your answer here..."></textarea>
+                <div id="q3-feedback" class="feedback-box"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-card" id="q4-container">
+                <div class="flex justify-between items-start mb-2">
+                    <h2 class="text-xl font-bold text-gray-800">Question 4 (4 marks) – Testing for Alkanes and Alkenes</h2>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">4 Marks</span>
+                </div>
+                <p class="text-gray-700">
+                    A student needs to identify whether an unknown hydrocarbon is an alkane or an alkene. Describe a chemical test the student could use and explain the result for:
+                </p>
+                <ul class="requirement-list">
+                    <li>an alkane</li>
+                    <li>an alkene</li>
+                </ul>
+                <textarea id="q4-input" placeholder="Type your answer here..."></textarea>
+                <div id="q4-feedback" class="feedback-box"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-card" id="q5-container">
+                <div class="flex justify-between items-start mb-2">
+                    <h2 class="text-xl font-bold text-gray-800">Question 5 (6 marks) – Formation and Uses of Esters</h2>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">6 Marks</span>
+                </div>
+                <p class="text-gray-700">
+                    Esters are organic compounds used in food flavourings, perfumes, and solvents. Explain how an ester is formed from an alcohol and a carboxylic acid.
+                </p>
+                <p class="mt-2 text-gray-700 font-medium">Your answer should include:</p>
+                <ul class="requirement-list">
+                    <li>the names of the reactants</li>
+                    <li>the type of reaction</li>
+                    <li>the role of the catalyst</li>
+                    <li>the general word or symbol equation</li>
+                    <li>at least one use of esters in everyday life</li>
+                </ul>
+                <textarea id="q5-input" placeholder="Type your answer here..."></textarea>
+                <div id="q5-feedback" class="feedback-box"></div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex justify-center mt-10 mb-20">
+                <button id="submit-btn" onclick="submitWorksheet()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-12 rounded-xl shadow-lg transition-all transform hover:scale-105 active:scale-95">
+                    Submit Worksheet
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Section (Hidden initially) -->
+        <div id="results-section" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-[100]">
+            <div class="bg-white rounded-2xl p-8 max-w-lg w-full shadow-2xl">
+                <h2 class="text-3xl font-bold text-center mb-6">Results Summary</h2>
+                <div class="space-y-4 mb-8">
+                    <div class="flex justify-between border-b pb-2">
+                        <span class="text-gray-600">Total Score:</span>
+                        <span id="score-display" class="font-bold">0 / 28</span>
+                    </div>
+                    <div class="flex justify-between border-b pb-2">
+                        <span class="text-gray-600">Percentage:</span>
+                        <span id="percent-display" class="font-bold text-blue-600">0%</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-gray-50 p-4 rounded-lg">
+                        <span class="text-gray-600 font-bold uppercase">Final Grade:</span>
+                        <span id="grade-display" class="text-4xl font-black text-green-600">U</span>
+                    </div>
+                </div>
+                <button onclick="closeResults()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700">Review My Answers</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 30 * 60; // 30 minutes in seconds
+        let timerId = null;
+        let submitted = false;
+
+        const timerDisplay = document.getElementById('timer-display');
+
+        function startTimer() {
+            timerId = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    if (!submitted) submitWorksheet();
+                    return;
+                }
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                
+                if (timeLeft < 300) { // Last 5 mins
+                    timerDisplay.classList.remove('text-blue-600');
+                    timerDisplay.classList.add('text-red-600', 'animate-pulse');
+                }
+            }, 1000);
+        }
+
+        function getGrade(percentage) {
+            if (percentage >= 75) return "9";
+            if (percentage >= 70) return "8";
+            if (percentage >= 60) return "7";
+            if (percentage >= 50) return "6";
+            if (percentage >= 45) return "5";
+            if (percentage >= 40) return "4";
+            if (percentage >= 30) return "3";
+            if (percentage >= 20) return "2";
+            if (percentage >= 10) return "1";
+            return "U";
+        }
+
+        function evaluateQuestion(id, keywords) {
+            const input = document.getElementById(`${id}-input`).value.toLowerCase();
+            const feedbackDiv = document.getElementById(`${id}-feedback`);
+            let score = 0;
+            let missing = [];
+
+            keywords.forEach(k => {
+                const found = k.synonyms.some(s => input.includes(s));
+                if (found) {
+                    score += k.weight;
+                } else {
+                    missing.push(k.label);
+                }
+            });
+
+            feedbackDiv.style.display = 'block';
+            const maxScore = keywords.reduce((a, b) => a + b.weight, 0);
+            
+            if (score === maxScore) {
+                feedbackDiv.className = 'feedback-box correct';
+                feedbackDiv.innerHTML = `<strong>Score: ${score} Marks</strong><br>Excellent work! You covered all the required points perfectly.`;
+            } else if (score > 0) {
+                feedbackDiv.className = 'feedback-box partial';
+                feedbackDiv.innerHTML = `<strong>Score: ${score} Marks</strong><br>Good attempt. To get full marks, you needed to include more about: ${missing.join(', ')}.`;
+            } else {
+                feedbackDiv.className = 'feedback-box incorrect';
+                feedbackDiv.innerHTML = `<strong>Score: 0 Marks</strong><br>Your answer did not contain the required scientific terms. Review the topic and include terms like: ${keywords.slice(0, 2).map(k => k.label).join(', ')}.`;
+            }
+
+            return score;
+        }
+
+        function submitWorksheet() {
+            if (submitted) return;
+            submitted = true;
+            clearInterval(timerId);
+
+            // Marking logic for each question
+            const q1Marks = evaluateQuestion('q1', [
+                { label: 'mixture separation', synonyms: ['mixture', 'separated', 'fractions'], weight: 1 },
+                { label: 'boiling point difference', synonyms: ['boiling point', 'bp'], weight: 1 },
+                { label: 'temperature gradient (hot/cold)', synonyms: ['hotter at the bottom', 'cooler at the top', 'gradient'], weight: 1 },
+                { label: 'condensation at heights', synonyms: ['condense', 'liquify', 'height', 'level', 'different levels'], weight: 2 },
+                { label: 'named fraction use', synonyms: ['petrol', 'diesel', 'bitumen', 'kerosene', 'fuel', 'lpg', 'naptha'], weight: 1 }
+            ]);
+
+            const q2Marks = evaluateQuestion('q2', [
+                { label: 'demand for short chains', synonyms: ['demand', 'useful', 'short chain', 'supply', 'more useful'], weight: 2 },
+                { label: 'cracking conditions', synonyms: ['catalyst', 'zeolite', 'high temperature', 'heat', 'steam'], weight: 2 },
+                { label: 'types of products', synonyms: ['alkane', 'alkene'], weight: 1 },
+                { label: 'uses of products', synonyms: ['plastic', 'poly', 'fuel', 'petrol'], weight: 1 }
+            ]);
+
+            const q3Marks = evaluateQuestion('q3', [
+                { label: 'addition type', synonyms: ['addition'], weight: 1 },
+                { label: 'monomers/alkenes', synonyms: ['monomer', 'alkene', 'ethene'], weight: 1 },
+                { label: 'mechanism (double bond opens)', synonyms: ['double bond', 'opens', 'break', 'saturated'], weight: 2 },
+                { label: 'advantage (cheap/strong)', synonyms: ['cheap', 'versatile', 'durable', 'strong'], weight: 1 },
+                { label: 'disadvantage (non-biodegradable)', synonyms: ['non-biodegradable', 'pollution', 'landfill'], weight: 1 }
+            ]);
+
+            const q4Marks = evaluateQuestion('q4', [
+                { label: 'bromine water test', synonyms: ['bromine water', 'br2'], weight: 2 },
+                { label: 'alkane result (orange)', synonyms: ['orange', 'no change', 'stay'], weight: 1 },
+                { label: 'alkene result (colourless)', synonyms: ['colourless', 'decolour'], weight: 1 }
+            ]);
+
+            const q5Marks = evaluateQuestion('q5', [
+                { label: 'reactants (alcohol + acid)', synonyms: ['alcohol', 'carboxylic acid', 'ethanol', 'ethanoic'], weight: 1 },
+                { label: 'condensation reaction', synonyms: ['condensation'], weight: 1 },
+                { label: 'acid catalyst', synonyms: ['sulfuric acid', 'acid catalyst', 'concentrated acid'], weight: 1 },
+                { label: 'equation/by-product (water)', synonyms: ['water', 'equation', 'plus', 'yields'], weight: 2 },
+                { label: 'named use', synonyms: ['perfume', 'flavour', 'solvent', 'smell'], weight: 1 }
+            ]);
+
+            const totalScore = q1Marks + q2Marks + q3Marks + q4Marks + q5Marks;
+            const percentage = Math.round((totalScore / 28) * 100);
+            const grade = getGrade(percentage);
+
+            document.getElementById('score-display').textContent = `${totalScore} / 28`;
+            document.getElementById('percent-display').textContent = `${percentage}%`;
+            document.getElementById('grade-display').textContent = grade;
+            document.getElementById('results-section').classList.remove('hidden');
+
+            document.querySelectorAll('textarea').forEach(ta => ta.disabled = true);
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').classList.add('opacity-50', 'cursor-not-allowed');
+        }
+
+        function closeResults() {
+            document.getElementById('results-section').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = startTimer;
+    </script>
+</body>
+</html>
